@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>🎓 Student Dashboard</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+
+</head>
+<body>
+  <div class="container">
+    <h1>🎓 Welcome to Your Dashboard</h1>
+
+    <div class="top-bar">
+      <a href="/file-complaint" class="btn">➕ File New Complaint</a>
+      <a href="/logout" class="btn logout">🚪 Logout</a>
+    </div>
+
+    <h2>Your Complaints</h2>
+
+    {% if complaints %}
+    <table>
+      <thead>
+        <tr>
+          <th>🆔 ID</th>
+          <th>📂 Category</th>
+          <th>📝 Message</th>
+          <th>📅 Date</th>
+          <th>📌 Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for complaint in complaints %}
+        <tr>
+          <td>{{ complaint[0] }}</td>
+          <td>{{ complaint[2] }}</td>
+          <td>{{ complaint[3] }}</td>
+          <td>{{ complaint[4] }}</td>
+          <td>
+            {% if complaint[5] == 'Pending' %}
+              <span class="status pending">⏳ Pending</span>
+            {% elif complaint[5] == 'Resolved' %}
+              <span class="status resolved">✅ Resolved</span>
+            {% elif complaint[5] == 'In Review' %}
+              <span class="status review">🔍 In Review</span>
+            {% else %}
+              {{ complaint[5] }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    {% else %}
+      <p class="no-data">📭 You haven't filed any complaints yet.</p>
+    {% endif %}
+  </div>
+</body>
+</html>

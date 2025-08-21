@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+    body {
+      background-color: #0d0d0d;
+      font-family: 'Orbitron', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .login-container {
+      background-color: #1a1a1a;
+      padding: 40px 50px;
+      border-radius: 12px;
+      box-shadow: 0 0 20px #c56fff55;
+      text-align: center;
+      width: 350px;
+    }
+
+    .login-container h2 {
+      color: #ffffff;
+      margin-bottom: 30px;
+      text-shadow: 0 0 8px #ffffffaa;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 20px;
+      border: none;
+      border-radius: 6px;
+      background-color: #2e2e2e;
+      color: white;
+      font-size: 16px;
+      box-shadow: 0 0 8px #000 inset;
+      transition: 0.3s;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      outline: none;
+      box-shadow: 0 0 10px #c56fffaa, 0 0 5px #c56fffaa inset;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #c56fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 0 10px #c56fff88;
+    }
+
+    button:hover {
+      background-color: #b84cff;
+      box-shadow: 0 0 16px #c56fff, 0 0 10px #c56fff inset;
+      color: #000;
+    }
+
+    .back-link {
+      display: block;
+      margin-top: 20px;
+      color: #c56fff;
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .back-link:hover {
+      color: #fff;
+      text-shadow: 0 0 6px #c56fffaa;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>👨‍💼 Admin Login</h2>
+    <form method="POST">
+      <input type="text" name="username" placeholder="Username" required>
+      <input type="password" name="password" placeholder="Password" required>
+      <button type="submit">Login</button>
+    </form>
+    <a href="/" class="back-link">⬅ Back to Student Login</a>
+  </div>
+</body>
+</html>

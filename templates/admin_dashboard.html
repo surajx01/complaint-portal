@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap');
+
+        body {
+            background-color: #0f0f0f;
+            font-family: 'Orbitron', sans-serif;
+            color: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2, h3 {
+            text-align: center;
+            color: white;
+            text-shadow: 0 0 8px #ffffffaa;
+        }
+
+        a {
+            color: #00ffff;
+            text-decoration: none;
+            margin: 20px;
+            display: inline-block;
+            transition: 0.3s;
+        }
+
+        a:hover {
+            color: #ffffff;
+            text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+        }
+
+        table {
+            width: 90%;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background-color: #1e1e1e;
+            border: 1px solid #333;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+            border: 1px solid #444;
+        }
+
+        th {
+            background-color: #222;
+            color: #fff;
+            text-shadow: 0 0 5px #ffffff88;
+        }
+
+        td {
+            color: #eee;
+        }
+
+        select, button {
+            padding: 6px 10px;
+            border: none;
+            background: #444;
+            color: #fff;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        select:hover, button:hover {
+            background: #00ffff;
+            color: black;
+            cursor: pointer;
+            box-shadow: 0 0 8px #00ffff88;
+        }
+
+        .top-bar {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .chart-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #1f1f1f;
+            border: 2px solid #00ffff;
+            color: #00ffff;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.4s ease;
+        }
+
+        .chart-link:hover {
+            background-color: #00ffff;
+            color: #000;
+            text-shadow: 0 0 6px #fff;
+            box-shadow: 0 0 12px #00ffff;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <h2>🚀 Admin Dashboard</h2>
+        <a href="/admin-logout">Logout</a>
+        <br>
+        <a href="/admin-chart" class="chart-link">📊 View Complaint Chart</a>
+    </div>
+
+    <h3>All Complaints</h3>
+
+    <table>
+        <tr>
+            <th>Complaint ID</th>
+            <th>Student ID</th>
+            <th>Category</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Update</th>
+        </tr>
+        {% for c in complaints %}
+        <tr>
+            <td>{{ c[0] }}</td>
+            <td>{{ c[1] }}</td>
+            <td>{{ c[2] }}</td>
+            <td>{{ c[3] }}</td>
+            <td>{{ c[4] }}</td>
+            <td>
+                <form method="POST" action="/update-status/{{ c[0] }}">
+                    <select name="status">
+                        <option value="Pending" {% if c[4]=='Pending' %}selected{% endif %}>Pending</option>
+                        <option value="In Review" {% if c[4]=='In Review' %}selected{% endif %}>In Review</option>
+                        <option value="Resolved" {% if c[4]=='Resolved' %}selected{% endif %}>Resolved</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
